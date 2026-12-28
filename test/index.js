@@ -11,7 +11,7 @@ const fsify = require('fsify').default({
 
 describe('index()', function () {
   it('should return an error when called without a filePath', async function () {
-    await assert.rejects(index(), { message: `'filePath' must be a string` })
+    await assert.rejects(index(), { name: 'Error', message: `'filePath' must be a string` })
   })
 
   it('should return an error when called with invalid options', async function () {
@@ -22,7 +22,10 @@ describe('index()', function () {
       },
     ])
 
-    await assert.rejects(index(structure[0].name, ''), { message: `'opts' must be undefined or an object` })
+    await assert.rejects(index(structure[0].name, ''), {
+      name: 'Error',
+      message: `'opts' must be undefined or an object`,
+    })
   })
 
   it('should return an error when called with a fictive filePath', async function () {

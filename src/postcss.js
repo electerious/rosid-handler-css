@@ -7,11 +7,11 @@ const cssnano = require('cssnano')
 /**
  * Add vendor prefixes and minify CSS.
  *
- * @public
  * @param {string} filePath - Absolute path to file.
  * @param {string} string - CSS.
  * @param {object} options - Optional options for the task.
  * @returns {Promise<string>} Vendor prefixed and minified CSS.
+ * @public
  */
 module.exports = async function (filePath, string, options) {
   // Dismiss sourceMap when output should be optimized
